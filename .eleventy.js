@@ -61,6 +61,12 @@ module.exports = function (eleventyConfig) {
   // Passthrough copy for assets folder to preserve folder structure
   eleventyConfig.addPassthroughCopy("assets/img");
 
+  // Files served exactly as they are, from the site root: the 404 page and the
+  // .htaccess that points to it. Ignored as templates, or Eleventy would also
+  // render 404.html to /static/404/index.html.
+  eleventyConfig.ignores.add("static");
+  eleventyConfig.addPassthroughCopy({ static: "/" });
+
   // Filter: format Date or date-like string to YYYY-MM-DD
   eleventyConfig.addFilter("dateYMD", (value) => {
     if (!value) return "";
