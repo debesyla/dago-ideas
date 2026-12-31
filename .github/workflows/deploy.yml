@@ -73,7 +73,10 @@ jobs:
           # whose source has moved — build stays green, images just vanish from
           # the output, and rsync --delete then removes them from the live site.
           # base.html references all four (favicon, og:image, footer srcset).
+          # 404.html and .htaccess arrive the same way, from static/. Without
+          # either one, a missing page falls back to Hostinger's own 404.
           for f in index.html bundle.css README/index.html BUILD \
+                   404.html .htaccess \
                    assets/img/dago-icon.png assets/img/og-image.png \
                    assets/img/notbyai.png assets/img/notbyai@2x.png; do
             test -f "_site/$f" || { echo "::error::missing _site/$f"; exit 1; }
